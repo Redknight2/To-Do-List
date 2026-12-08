@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap');
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a1424, #122440);
+  background-attachment: fixed;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Orange wave at the top (moves left) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30vh;
+  z-index: -2;
+  background-size: 1440px 100%;
+  filter: drop-shadow(0 10px 18px rgba(58, 76, 124, 0.35));
+}
+
+/* Black wave with glowing orange edge (moves right) */
+body::after {
+  content: "";
+  position: fixed;
+  top: 50vh;
+  left: 0;
+  right: 0;
+  height: 60vh;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23121212' d='M0,70 C240,0 480,140 720,70 C960,0 1200,140 1440,70 L1440,320 L0,320 Z'/%3E%3C/svg%3E") repeat-x top left;
+  background-size: 1550px 100%;
+  filter: drop-shadow(0 -3px 6px rgba(13, 26, 145, 0.6));
+}
+
+.container{
+  background: transparent;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  height: 50%;
+  margin: 50px auto;
+  padding: 8rem;
+  width: 80%;
+  max-width: 600px;
+  border: 1px solid rgb(3, 29, 63);
+  border-radius: 12px;
+  backdrop-filter: blur(2px);
+}
+
+.Typing-text {
+    font-family: 'Kalam', cursive;
+    font-size: 3.5rem;
+    margin-bottom: 20px;
+}
+
+.bouncing-text{
+  font-size: 1.8rem;
+  animation: typing 2s infinite;
+  margin-bottom: 30px;
+  
+}
+
+button {
+ --glow-color: rgb(157, 177, 241);
+ --glow-spread-color: rgba(123, 136, 255, 0.781);
+ --enhanced-glow-color: rgb(134, 166, 226);
+ --btn-color: rgb(45, 54, 109);
+ border: .25em solid var(--glow-color);
+ padding: 1em 2em;
+ color: var(--glow-color);
+ font-size: 1.5rem;
+ font-weight: bold;
+ background-color: var(--btn-color);
+ border-radius: 1em;
+ outline: none;
+ box-shadow: 0 0 1em .25em var(--glow-color),
+        0 0 4em 1em var(--glow-spread-color),
+        inset 0 0 .75em .25em var(--glow-color);
+ text-shadow: 0 0 .5em var(--glow-color);
+ transition: all 0.3s;
+ letter-spacing: 1px;
+}
+
+a, a:visited {
+  color: inherit;
+  text-decoration: none;
+}
+
+
+button::after {
+ pointer-events: none;
+ content: "";
+ position: absolute;
+ top: 120%;
+ left: 0;
+ height: 100%;
+ width: 100%;
+ background-color: var(--glow-spread-color);
+ filter: blur(2em);
+ opacity: .7;
+ transform: perspective(1.5em) rotateX(35deg) scale(1, .6);
+}
+
+button:hover {
+ color: var(--btn-color);
+ background-color: var(--glow-color);
+ box-shadow: 0 0 1em .25em var(--glow-color),
+        0 0 4em 2em var(--glow-spread-color),
+        inset 0 0 .75em .25em var(--glow-color);
+}
+
+button:active {
+ box-shadow: 0 0 0.6em .25em var(--glow-color),
+        0 0 2.5em 2em var(--glow-spread-color),
+        inset 0 0 .5em .25em var(--glow-color);
+}
+
+@keyframes blink {
+    50% {
+        border-color: transparent;
+    }
+}
+
+@keyframes typing{
+0%, 100%{
+  transform: translateX(-10px)
+}
+
+50%{
+  transform: translateX(15px)
+}
+}
